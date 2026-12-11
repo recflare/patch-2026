@@ -144,3 +144,11 @@ namespace RR::Methods::Referee {
     inline constexpr uintptr_t ObservedFault1 = 0x62BB0B;
     inline constexpr uintptr_t ObservedFault2 = 0x216D035;
 }
+
+namespace RR::Methods::SpawnerPreviews {
+    inline constexpr uintptr_t LoadMoveNext = 0xA1D1120;
+    inline constexpr uintptr_t MasterUpdatePreview = 0x1D82220;
+    inline constexpr uintptr_t Update = 0x1D861B0;
+    inline constexpr uintptr_t Disable = 0x1D83790;
+    inline constexpr uintptr_t Destroy = 0x1D82F80;
+}

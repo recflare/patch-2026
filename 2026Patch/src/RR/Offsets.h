@@ -110,3 +110,14 @@ namespace RR::Offsets::TlsAuthentication {
 namespace RR::Offsets::HTTPResponse {
     inline constexpr uintptr_t StatusCode = 0x18;
 }
+
+namespace RR::Offsets::SpawnerPreviews {
+    inline constexpr uintptr_t AsyncState = 0;
+    inline constexpr uintptr_t LoadOwner = 0x20;
+    inline constexpr uintptr_t InnerTask = 0x30;
+    inline constexpr uintptr_t TaskFlags = 0x38;
+    inline constexpr uintptr_t GraphBinding = 0xE0;
+    inline constexpr uintptr_t PreviewEnabled = 0x108;
+    inline constexpr uintptr_t PreviewInProgress = 0x118;
+    inline constexpr uintptr_t SerializedTemplate = 0x148;
+}

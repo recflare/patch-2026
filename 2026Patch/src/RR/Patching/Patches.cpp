@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "../../Utils/DesktopCapture.h"
 #include "../../Utils/LocalTestPresence.h"
+#include "../../Utils/SpawnerPreviewSchedule.h"
 #include "../../Utils/ScreenShareWire.h"
 #include "../../Utils/Logging.h"
 #include "../Config.h"
@@ -27,6 +28,7 @@ namespace RR::Patches {
     // This address table is exclusively for the fingerprinted 20260323.14 build.
     static uintptr_t game = 0, unity = 0;
     static unsigned gateCount = 0;
+    static constexpr unsigned callGateLimit = 60;
     static void (*removeCircuitFunctionOriginal)(void*, int32_t, void*) = nullptr;
     static RR::Config::Network networkConfig;
     static bool suppressDuidMismatch = true;
@@ -39,7 +41,7 @@ namespace RR::Patches {
         // Unity code. Startup and lazy RSA import share this arena; the allocator
         // is not synchronized. Parallelizing gate creation requires a separate
         // synchronization/ABI review, not merely increasing the slot limit.
-        if (gateCount >= 60) {
+        if (gateCount >= callGateLimit) {
             return nullptr;
         }
         auto gate =
@@ -925,6 +927,9 @@ namespace RR::Patches {
         }
         return result == MH_OK;
     }
+#include "NativeCalls.h"
+#include "SpawnerPreviews.h"
+
     static bool FixPlayerPropertyTypeRead() {
         // LXRDRHIETAO allocates a player definition in the state at +21D0,
         // then incorrectly reads the room definition types at +20C8 with that ID.
@@ -1202,6 +1207,10 @@ namespace RR::Patches {
         // complete. Apply queued hooks together. A failed apply is reported; the
         // return value must not be interpreted as a transactional rollback guarantee.
         if (!FixPlayerPropertyTypeRead()) {
+            MH_Uninitialize();
+            return 5;
+        }
+        if (!SpawnerPreviews::Initialize()) {
             MH_Uninitialize();
             return 5;
         }
